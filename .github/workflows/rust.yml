@@ -15,23 +15,18 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
-    - uses: actions/checkout@v2
-      
-    - name: Seput Rust
-      uses: actions-rs/toolchain@v1
-      with:
-        toolchain: nightly-2023-06-01
-        override: true
-      
+    - uses: actions/checkout@v7
+
+    - name: Set up Rust
+      run: |
+        rustup toolchain install nightly-2025-12-02 --profile minimal --no-self-update
+        rustup default nightly-2025-12-02
+
     - name: Run cargo build
-      uses: actions-rs/cargo@v1
-      with:
-        command: build
+      run: cargo build --locked
 
     - name: Run cargo test
-      uses: actions-rs/cargo@v1
-      with:
-        command: test
+      run: cargo test --locked
 
   # benchmark:
   #   # Only run this job for pushes, as pull requests would cause strange overwrites

@@ -26,15 +26,15 @@ At the moment, Zote has two working interpreters.
 - The `zote` binary is the recommended virtual machine (vm) interpreter. It compiles the syntax tree to a custom bytecode format (see [vm/src/compiler/bytecode.rs](vm/src/compiler/bytecode.rs)), and then interprets this bytecode with a virtual machine. This is similar to what languages such as Python do, and is also what I used for my [2023 solutions](https://github.com/KvGeijer/advent-of-zote-2023) of [Advent of Code](https://adventofcode.com/). However, this does *not* have a fully working repl (each line is treated as a stand-alone program).
 - The `ast-zote` binary is a simpler interpreter that directly traverses the syntax tree during runtime. It works well, but this type of interpreter is rather slow and rarely ever used in production languages. However, it has a better repl which might be useful for playing with zote.
 
-There is a precompiled binary for x86 Linux and the latest relase at GitHub. However, the recommended way is to install from source. First [install Rust](https://www.rust-lang.org/tools/install) and set it up so that you can use `cargo`. Then install as below.
+There is a precompiled binary for x86 Linux and the latest relase at GitHub. However, the recommended way is to install from source. First [install Rust](https://www.rust-lang.org/tools/install) and set it up so that you can use `cargo`. Zote needs the nightly toolchain, which you can install with `rustup toolchain install nightly`. Then install as below.
 
 ``` bash
 git clone git@github.com:KvGeijer/zote.git
 cd zote
-cargo install --path .
+cargo +nightly install --path .
 ```
 
-This will install the standard virtual machine interpreter, which you can use to run code with as `zote <code.zote>`. You can also install the ast-interpreter, which primarily is recommended if you want to use the repl. Then you add ```--bin ast-zote``` to the installation command, and use the installed ```ast-zote``` command.
+This will install the standard virtual machine interpreter, which you can use to run code with as `zote <code.zote>`. It also installs the ast-interpreter as `ast-zote`, which is primarily recommended if you want to use the repl.
 
 ### Syntax Highlighting
 
@@ -127,7 +127,7 @@ while true {
 
 ## Features
 
-Zote is in active development, and there is no great documentation (except reading all the code). Here is a short list of features in the language (vm version), to get you writing some simple code in no time. There is also a [standard library](vm/stdlib.zote) which has quite a lot of simple functions with some documentation.
+Zote is documented in the book in [docs](docs/src/SUMMARY.md), which has a [tour of the language](docs/src/getting_started/tour.md) and a [list of all functions](docs/src/reference/functions.md). You can read it directly on GitHub, or install [mdBook](https://rust-lang.github.io/mdBook/) and run `mdbook serve docs --open`. Here is a short list of features in the language (vm version), to get you writing some simple code in no time. There is also a [standard library](vm/stdlib.zote) which has quite a lot of simple functions with some documentation.
 
 * **Types**, there are currently Collections (List, Dict, String, PriorityQueue), Numericals (Float, Int, Bool), Nil, and Closures. They can be constructed in a similar way to Python, with the difference that dicts must be created with the `dict` function, and that there are no list comprehensions. Notably, there is no set, but its functionality is achieved with dicts and set-like functions on dicts (see `insert` in stdlib).
 * **Variables**

@@ -1,5 +1,7 @@
 # Getting Started
 
-This chapter describes how to install and write your first _Hello, World_ Zote script.
+This chapter takes you from nothing to your first useful Zote program:
 
-TODO: There exists two zote versions, the normal `zote` and the earlier `ast-zote`. The ast-zote will not be described much in this book, but it directly interprets the syntax tree instaed of compiling to bytecode. It is usually slower, but has more built-in functions, which can be faster as more code is executed directly in Rust. Furthermore, the AST version has a nicer REPL, keeping its state between invocations.
+1. [Installation](getting_started/installation.md) shows how to install Zote.
+2. [Hello, World!](getting_started/hello_world.md) shows how to write and run a script.
+3. [A Tour of Zote](getting_started/tour.md) introduces the most important parts of the language.
